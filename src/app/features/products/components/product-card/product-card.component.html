@@ -1,0 +1,38 @@
+<div class="card">
+  <img [src]="product.image" alt="{{product.title}}" />
+  <h4>{{ product.title }}</h4>
+  <p>{{ product.price | currency }}</p>
+
+  <button [routerLink]="['/products', product.id]">Ver</button>
+  <button [routerLink]="['/products', product.id, 'edit']">Editar</button>
+  <button (click)="delete.emit(product.id)">Eliminar</button>
+</div>
+<style>
+  .card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .card h4 {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+  }
+
+  .card p {
+    font-weight: bold;
+    margin: 0.5rem 0;
+  }
+
+  .card button {
+    margin: 0.25rem;
+  }
+
+  img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+  }
+</style>
